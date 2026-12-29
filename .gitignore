@@ -1,0 +1,20 @@
+# Сборка и временные артефакты Python / PyInstaller
+build/
+dist/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Локальные виртуальные окружения
+.venv/
+venv/
+
+# Портативные пользовательские данные и резервные копии битого JSON
+data/
+*.corrupt.*.json
+
+# Кэш тестов и IDE
+.pytest_cache/
+.vscode/
+.idea/
