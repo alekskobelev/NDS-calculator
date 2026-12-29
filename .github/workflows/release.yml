@@ -1,0 +1,63 @@
+name: Release Windows EXE
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "openpyxl>=3.1.0" "pillow>=10.0.0" "pyinstaller>=6.0.0"
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Build executable with PyInstaller
+        run: python -m PyInstaller --clean --noconfirm nds_calculator_pro.spec
+
+      - name: Generate SHA-256 checksum
+        shell: pwsh
+        run: |
+          $exe = "dist\nds_calculator_pro.exe"
+          if (-not (Test-Path $exe)) {
+            throw "Expected executable not found: $exe"
+          }
+          $hash = (Get-FileHash -Path $exe -Algorithm SHA256).Hash
+          "$hash  nds_calculator_pro.exe" | Set-Content -Path "dist\nds_calculator_pro.exe.sha256" -Encoding ASCII
+          Get-Content "dist\nds_calculator_pro.exe.sha256"
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nds-calculator-pro-windows
+          path: |
+            dist/nds_calculator_pro.exe
+            dist/nds_calculator_pro.exe.sha256
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/nds_calculator_pro.exe
+            dist/nds_calculator_pro.exe.sha256

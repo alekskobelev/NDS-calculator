@@ -20,6 +20,15 @@
 6. **Сравнение ставок** — матрица налоговой нагрузки по всем ставкам РФ с дельтой в `₽` и `%` и синхронизацией базовой ставки.
 7. **История и шаблоны** — журнал последних 100 расчётов и пользовательские шаблоны в `%APPDATA%\NDSCalculatorPro\` (или в `data/` при наличии `portable.json`).
 
+## Скачивание готового `.exe` (GitHub Releases)
+Готовый исполняемый файл `nds_calculator_pro.exe` и контрольная сумма `nds_calculator_pro.exe.sha256` публикуются на странице **Releases** в GitHub автоматически при создании тега вида `v*` (см. `.github/workflows/release.yml`).
+
+```powershell
+# Выпуск новой версии (пример)
+git tag -a v2.0.1 -m "Релиз v2.0.1"
+git push origin v2.0.1
+```
+
 ## Запуск из исходников
 ```powershell
 # Установка зависимостей (минимум openpyxl; pillow опционален для fallback-иконки)
@@ -40,4 +49,4 @@ python -m unittest discover -s tests -v
 powershell -ExecutionPolicy Bypass -File scripts\build.ps1
 ```
 
-> **Примечание о legacy-файлах:** в корне репозитория сохранены ранние прототипы (`nds_2026_calculator.py`, `nds_2026_gui.py`, `nds_2026_gui.spec`). Актуальная точка входа версии `2.0.0` — `nds_calculator_pro.py` и пакет `nds_calc/`.
+> **Примечание о legacy-файлах:** в каталоге `legacy/` сохранены ранние прототипы (`nds_2026_calculator.py`, `nds_2026_gui.py`, `nds_2026_gui.spec`, `nds_2026_gui.exe`). Актуальная точка входа версии `2.0.0` — `nds_calculator_pro.py` и пакет `nds_calc/`.
